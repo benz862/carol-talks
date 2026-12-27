@@ -162,7 +162,19 @@
   .voice-agent-label{display:flex;align-items:center;gap:8px;font-family:"Nunito";font-weight:800;font-size:.9rem;color:var(--teal-ink);margin:0 0 8px}
   .voice-agent-label svg{width:18px;height:18px;stroke:var(--teal-deep);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .voice-agent-label span{font-weight:600;font-size:.8rem;color:var(--muted)}
-  .voice-agent elevenlabs-convai{display:block;width:100%;min-height:56px}
+  .voice-call-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--teal);color:#fff;border:2px solid var(--teal);border-radius:999px;padding:11px 16px;font-family:"Nunito";font-weight:800;font-size:.95rem;cursor:pointer}
+  .voice-call-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .voice-call-btn:hover:not(:disabled){background:#0a6664;border-color:#0a6664}
+  .voice-call-btn:disabled{opacity:.65;cursor:default}
+  .voice-live{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .voice-live[hidden]{display:none}
+  .voice-call-status{margin:0;display:flex;align-items:center;gap:8px;font-family:"Nunito";font-weight:800;font-size:.9rem;color:var(--teal-ink)}
+  .voice-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex:none;animation:callpulse 1.4s ease-in-out infinite}
+  @keyframes callpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+  @media (prefers-reduced-motion: reduce){ .voice-dot{animation:none} }
+  .voice-end-btn{background:var(--coral);color:#fff;border:none;border-radius:999px;padding:9px 18px;font-family:"Nunito";font-weight:800;font-size:.9rem;cursor:pointer;flex:none}
+  .voice-end-btn:hover{background:var(--coral-deep)}
+  .voice-call-note{margin:9px 2px 0;font-size:.83rem;color:var(--muted);text-align:center}
   .call-line{margin:0;padding:0 14px 12px;font-size:.9rem;color:var(--muted);text-align:center}
   .call-line a{font-weight:800;white-space:nowrap}
   .report-bar{padding:0 14px 14px}
@@ -221,6 +233,9 @@
   th{font-family:"Nunito";font-size:.85rem;color:var(--muted)}
   td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   tr.hl td{background:var(--teal-wash);font-weight:700}
+  .keep-table th.keep-h{color:#047857}
+  .keep-table td.keep{color:#047857;font-weight:800}
+  .keep-table tr.hl td{background:#e9f9f0}
   .spread{background:var(--coral-soft);border-radius:16px;padding:16px 18px;margin-top:16px;font-size:.97rem}
   .spread b{font-family:"Nunito"}
   .calc{margin-top:20px;background:var(--teal);color:#fff;border-radius:28px;padding:32px}
@@ -232,6 +247,18 @@
   .calc-out div{background:rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
   .calc-out b{font-family:"Nunito";font-size:1.45rem;display:block}
   .calc-out span{font-size:.82rem;color:#cdeeea}
+  .calc-out .pay{grid-column:span 2}
+  @media (max-width:820px){ .calc-out .pay{grid-column:span 1} }
+  .calc-out .calc-in{grid-column:1/-1;background:#eafaf1;border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){ .calc-out .calc-in{grid-template-columns:1fr} }
+  .calc .calc-in-head{grid-column:1/-1;font-family:"Nunito";font-weight:900;font-size:1.02rem;color:#065f46;margin:0}
+  .calc-out .calc-in .cell{background:#fff;border-radius:14px;padding:12px 14px}
+  .calc-out .calc-in .cell b{color:var(--ink)}
+  .calc-out .calc-in .cell span{color:var(--muted)}
+  .calc-out .calc-in .cell .owners-label{color:#047857;font-weight:800}
+  .calc-out .calc-in .cell.profit{background:#d3f3e0}
+  .calc-out .calc-in .cell.profit b{color:#047857}
+  .calc-out .calc-in .cell.profit span{color:#065f46}
   .homes-big{font-family:"Nunito";font-weight:900;font-size:2rem}
 
   /* ---------- Pilot / footer ---------- */
@@ -405,7 +432,17 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
             Talk to Carol by voice <span>— tap below and speak; she answers out loud</span>
           </p>
-          <elevenlabs-convai agent-id="agent_4501maw8bwkwfbhr5aanv96shdqh"></elevenlabs-convai>
+          <div class="voice-call">
+            <button class="voice-call-btn" id="voiceCallBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span id="voiceCallLabel">Talk to Carol</span>
+            </button>
+            <div class="voice-live" id="voiceLive" hidden>
+              <p class="voice-call-status"><span class="voice-dot" aria-hidden="true"></span><span id="voiceCallStatus">Listening…</span></p>
+              <button class="voice-end-btn" id="voiceEndBtn" type="button">End call</button>
+            </div>
+            <p class="voice-call-note" id="voiceCallNote" aria-live="polite" hidden></p>
+          </div>
         </div>
         <p class="call-line">Want to hear Carol's real voice? Call her: <a href="tel:+16892289679">+1 689-228-9679</a></p>
         <div class="report-bar"><button id="reportToggle" type="button">Something wrong? Send Carol a photo report</button></div>
@@ -498,11 +535,11 @@
         <p class="sub">The guest assistant, answering day and night after check-in.</p>
         <div class="big-price">$14.95 <span>wholesale, per home / month</span></div>
         <p style="color:var(--muted);font-size:.95rem">No setup fee for Carol. White labelling included — Carol wears your logo.</p>
-        <table>
-          <tr><th>You charge the owner</th><th class="num">You keep</th></tr>
-          <tr><td>$29 / month</td><td class="num">$14.05 / mo</td></tr>
-          <tr class="hl"><td>$34.95 / month</td><td class="num">$20.00 / mo</td></tr>
-          <tr><td>$39 / month</td><td class="num">$24.05 / mo</td></tr>
+        <table class="keep-table">
+          <tr><th>Owners pay you</th><th class="num keep-h">You keep</th></tr>
+          <tr><td>$29 / month</td><td class="num keep">$14.05 / mo</td></tr>
+          <tr class="hl"><td>$34.95 / month</td><td class="num keep">$20.00 / mo</td></tr>
+          <tr><td>$39 / month</td><td class="num keep">$24.05 / mo</td></tr>
         </table>
         <div class="spread"><b>You set the owner price</b> — most managers charge $29–$39. The full spread is yours, every month. Owners who buy Carol directly pay $39.95/home/month, so your wholesale spread is protected.</div>
         <a class="btn btn-coral" href="https://buy.stripe.com/14A28r3hB1U6ctA7Cy3oA1M" target="_blank" rel="noopener" style="margin-top:16px">Start Carol for Managers — $14.95 / home / mo</a>
@@ -518,10 +555,13 @@
       </div>
       <input type="range" id="calcRange" min="10" max="150" step="5" value="50" aria-label="Number of homes" />
       <div class="calc-out">
-        <div><b id="calcOnce">$9,750</b><span>One-time tour builds</span></div>
-        <div><b id="calcMonthly">$1,745.00</b><span>Your monthly cost (tours + Carol)</span></div>
-        <div><b id="calcCollect">$1,747.50</b><span>You collect on Carol alone at $34.95/owner</span></div>
-        <div><b id="calcSpread">+$1,000.00</b><span>Carol profit per month, before tours pay for themselves in bookings</span></div>
+        <div class="pay"><b id="calcOnce">$9,750</b><span>You pay — one-time tour builds</span></div>
+        <div class="pay"><b id="calcMonthly">$1,745.00</b><span>You pay — monthly cost (tours + Carol)</span></div>
+        <div class="calc-in">
+          <p class="calc-in-head">Your profit — what goes in your wallet</p>
+          <div class="cell"><b id="calcCollect">$1,747.50</b><span><span class="owners-label">Owners pay you</span> — collected on Carol alone at $34.95/owner</span></div>
+          <div class="cell profit"><b id="calcSpread">+$1,000.00</b><span>Your Carol profit per month, before tours pay for themselves in bookings</span></div>
+        </div>
       </div>
       <a class="btn btn-coral" id="calcBuy" href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener" style="margin-top:22px">Start tour service — $19.95 / home / mo</a>
     </div>
@@ -548,6 +588,7 @@
   </div>
 </footer>
 
+<script src="https://unpkg.com/@elevenlabs/client@0.9.0/dist/lib.umd.js"></script>
 <script>
 (function(){
   "use strict";
@@ -704,6 +745,72 @@
     catch (e) { showVoiceNote('Voice didn\u2019t start — typing still works fine, just use the box above.'); }
   });
 
+  /* ---------- Voice call: real two-way voice with Carol (ElevenLabs) ---------- */
+  var callBtn = document.getElementById('voiceCallBtn');
+  var callLabel = document.getElementById('voiceCallLabel');
+  var callLive = document.getElementById('voiceLive');
+  var callStatus = document.getElementById('voiceCallStatus');
+  var callNote = document.getElementById('voiceCallNote');
+  var endBtn = document.getElementById('voiceEndBtn');
+  var conversation = null, callState = 'idle';
+  function showCallNote(msg){
+    if (msg){ callNote.textContent = msg; callNote.hidden = false; }
+    else { callNote.hidden = true; callNote.textContent = ''; }
+  }
+  function setCallUI(){
+    if (callState === 'connecting'){
+      callBtn.disabled = true; callLabel.textContent = 'Connecting…'; callLive.hidden = true;
+    } else if (callState === 'live'){
+      callBtn.disabled = true; callLabel.textContent = 'You’re talking to Carol'; callLive.hidden = false;
+    } else {
+      callBtn.disabled = false; callLabel.textContent = 'Talk to Carol'; callLive.hidden = true;
+    }
+  }
+  function endCallUI(){ conversation = null; callState = 'idle'; setCallUI(); }
+  callBtn.addEventListener('click', function(){
+    if (callState !== 'idle') return;
+    showCallNote(null);
+    if (!window.ElevenLabsClient || !window.ElevenLabsClient.Conversation){
+      showCallNote('Voice isn’t available right now — typing still works fine, just use the box above.');
+      return;
+    }
+    callState = 'connecting'; setCallUI();
+    var errorShown = false;
+    window.ElevenLabsClient.Conversation.startSession({
+      agentId: 'agent_4501maw8bwkwfbhr5aanv96shdqh',
+      onConnect: function(){
+        callState = 'live';
+        callStatus.textContent = 'Listening…';
+        setCallUI();
+      },
+      onDisconnect: function(){ endCallUI(); },
+      onModeChange: function(mode){
+        if (callState !== 'live') return;
+        callStatus.textContent = (mode && mode.mode === 'speaking') ? 'Carol is speaking…' : 'Listening…';
+      },
+      onError: function(){
+        if (callState === 'connecting' && !errorShown){
+          errorShown = true;
+          endCallUI();
+          showCallNote('The call couldn’t start — check your microphone, or type your question above.');
+        }
+      }
+    }).then(function(conv){ conversation = conv; }).catch(function(){
+      if (callState === 'connecting' && !errorShown){
+        errorShown = true;
+        endCallUI();
+        showCallNote('Microphone access was blocked — allow the mic in your browser to talk to Carol, or just type your question above.');
+      }
+    });
+  });
+  endBtn.addEventListener('click', function(){
+    var conv = conversation;
+    endCallUI();
+    if (conv && conv.endSession){
+      try { var p = conv.endSession(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+    }
+  });
+
   /* ---------- Problem reports ---------- */
   var reportForm = document.getElementById('reportForm');
   document.getElementById('reportToggle').addEventListener('click', function(){ reportForm.classList.toggle('open'); });
@@ -768,6 +875,5 @@
   calc();
 })();
 </script>
-<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
 </body>
 </html>
