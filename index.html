@@ -419,11 +419,12 @@
         <p class="sub">The listing walkthrough guests watch before they book.</p>
         <div class="big-price">$195 <span>one-time, per home — the tour build</span></div>
         <p style="color:var(--muted);font-size:.95rem">Covers the video walkthrough of the home, the written property description, and Carol's voice Q&amp;A trained on that home's facts.</p>
+        <a class="btn btn-teal" href="https://buy.stripe.com/3cIaEX05pgP05180a63oA1N" target="_blank" rel="noopener" style="margin-top:4px">Buy a tour build — $195 / home</a>
         <table>
-          <tr><th>Tour service (per home / month)</th><th class="num">Homes</th></tr>
-          <tr><td>$24.95</td><td class="num">10 – 24 homes</td></tr>
-          <tr class="hl"><td>$19.95</td><td class="num">25 – 99 homes</td></tr>
-          <tr><td>$14.95</td><td class="num">100+ homes</td></tr>
+          <tr><th>Tour service (per home / month)</th><th class="num">Homes</th><th></th></tr>
+          <tr><td>$24.95</td><td class="num">10 – 24 homes</td><td class="num"><a href="https://buy.stripe.com/8x214n19tcyKalsaOK3oA1O" target="_blank" rel="noopener">Start</a></td></tr>
+          <tr class="hl"><td>$19.95</td><td class="num">25 – 99 homes</td><td class="num"><a href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener">Start</a></td></tr>
+          <tr><td>$14.95</td><td class="num">100+ homes</td><td class="num"><a href="https://buy.stripe.com/eVqaEXdWfcyK8dk3mi3oA1Q" target="_blank" rel="noopener">Start</a></td></tr>
         </table>
         <p style="color:var(--muted);font-size:.9rem;margin-top:12px">10-home minimum. Service covers hosting, Carol's voice, and updates when a home changes.</p>
       </div>
@@ -440,6 +441,7 @@
           <tr><td>$39 / month</td><td class="num">$24.05 / mo</td></tr>
         </table>
         <div class="spread"><b>You set the owner price</b> — most managers charge $29–$39. The full spread is yours, every month. Owners who buy Carol directly pay $39.95/home/month, so your wholesale spread is protected.</div>
+        <a class="btn btn-coral" href="https://buy.stripe.com/14A28r3hB1U6ctA7Cy3oA1M" target="_blank" rel="noopener" style="margin-top:16px">Start Carol for Managers — $14.95 / home / mo</a>
       </div>
     </div>
 
@@ -457,12 +459,14 @@
         <div><b id="calcCollect">$1,747.50</b><span>You collect on Carol alone at $34.95/owner</span></div>
         <div><b id="calcSpread">+$1,000.00</b><span>Carol profit per month, before tours pay for themselves in bookings</span></div>
       </div>
+      <a class="btn btn-coral" id="calcBuy" href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener" style="margin-top:22px">Start tour service — $19.95 / home / mo</a>
     </div>
 
     <div class="pilot" id="pilot">
       <h2>Start with a pilot: 10 homes, one month.</h2>
       <p>Pick your ten busiest homes. We'll build the tours, train Carol on each house, and she'll take the guest questions for a month. If your team doesn't feel the difference, you've lost nothing but a month of repeat questions.</p>
       <a class="btn" href="mailto:hello@caroltalks.app?subject=Carol%20Talks%20pilot%20—%2010%20homes">Start my pilot — hello@caroltalks.app</a>
+      <p style="margin:20px auto 0">Prefer to hear her first? Call <a href="tel:+16892289679" style="color:#fff;font-weight:800">+1 689-228-9679</a> — Carol answers it herself, day and night.</p>
     </div>
   </div>
 </section>
@@ -475,7 +479,7 @@
         <a href="#tour">The Tour</a><a href="#app">Try the App</a><a href="#pricing">Pricing</a><a href="#pilot">Pilot</a>
       </nav>
     </div>
-    <p class="fineprint">Carol Talks · caroltalks.app · Tours by PropertyPilot, our sister company. Carol is an AI assistant and always introduces herself as one. Demo home: Sunshine Retreat, Orlando.</p>
+    <p class="fineprint">Carol Talks · caroltalks.app · Call Carol: <a href="tel:+16892289679">+1 689-228-9679</a> — she answers by voice, day and night. Tours by PropertyPilot, our sister company. Carol is an AI assistant and always introduces herself as one. Demo home: Sunshine Retreat, Orlando.</p>
   </div>
 </footer>
 
@@ -631,6 +635,9 @@
     document.getElementById('calcMonthly').textContent = money(monthly, 2);
     document.getElementById('calcCollect').textContent = money(collect, 2);
     document.getElementById('calcSpread').textContent = '+' + money(spread, 2);
+    var buy = document.getElementById('calcBuy');
+    buy.href = homes >= 100 ? 'https://buy.stripe.com/eVqaEXdWfcyK8dk3mi3oA1Q' : (homes >= 25 ? 'https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P' : 'https://buy.stripe.com/8x214n19tcyKalsaOK3oA1O');
+    buy.textContent = 'Start tour service — ' + money(tier, 2) + ' / home / mo';
   }
   range.addEventListener('input', calc);
   calc();
