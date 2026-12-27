@@ -131,6 +131,8 @@
   @keyframes micpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
   @media (prefers-reduced-motion: reduce){ .voice-btn.listening svg{animation:none} }
   .voice-note{margin:8px 2px 0;font-size:.83rem;color:var(--muted);text-align:center}
+  .call-line{margin:0;padding:0 14px 12px;font-size:.9rem;color:var(--muted);text-align:center}
+  .call-line a{font-weight:800;white-space:nowrap}
   .report-bar{padding:0 14px 14px}
   .report-bar button{width:100%;background:transparent;border:1.5px dashed var(--teal);color:var(--teal-deep);border-radius:14px;padding:10px;font-family:"Nunito";font-weight:700;cursor:pointer;font-size:.9rem}
   .report-form{padding:0 14px 14px;display:none;flex-direction:column;gap:8px}
@@ -236,6 +238,7 @@
       <p class="lede">Carol is an AI host with one face and one voice across the whole stay. She presents a talking walkthrough of each home before it's booked — then, once your guests arrive, she's the one who answers their questions, day and night.</p>
       <div class="hero-ctas">
         <a class="btn btn-coral" href="#app">Talk to Carol</a>
+        <a class="btn btn-teal" href="https://api.leadconnectorhq.com/widget/bookings/carol-talks-demo" target="_blank" rel="noopener">Book a Demo</a>
         <a class="btn btn-ghost" href="#pricing">See manager pricing</a>
       </div>
       <p class="hero-note">Your guests meet her on the tour. They already trust her when they check in.</p>
@@ -350,6 +353,7 @@
           </button>
           <p class="voice-note" id="voiceNote" aria-live="polite" hidden></p>
         </div>
+        <p class="call-line">Want to hear Carol's real voice? Call her: <a href="tel:+16892289679">+1 689-228-9679</a></p>
         <div class="report-bar"><button id="reportToggle" type="button">Something wrong? Send Carol a photo report</button></div>
         <form class="report-form" id="reportForm">
           <label for="reportText">What did you find?</label>
@@ -469,6 +473,7 @@
       <h2>Start with a pilot: 10 homes, one month.</h2>
       <p>Pick your ten busiest homes. We'll build the tours, train Carol on each house, and she'll take the guest questions for a month. If your team doesn't feel the difference, you've lost nothing but a month of repeat questions.</p>
       <a class="btn" href="mailto:hello@caroltalks.app?subject=Carol%20Talks%20pilot%20—%2010%20homes">Start my pilot — hello@caroltalks.app</a>
+      <a class="btn" href="https://api.leadconnectorhq.com/widget/bookings/carol-talks-demo" target="_blank" rel="noopener" style="margin-left:10px">Book a Demo</a>
       <p style="margin:20px auto 0">Prefer to hear her first? Call <a href="tel:+16892289679" style="color:#fff;font-weight:800">+1 689-228-9679</a> — Carol answers it herself, day and night.</p>
     </div>
   </div>
@@ -571,7 +576,7 @@
       if (found) break;
     }
     var reply = found ? found.a : FALLBACK;
-    setTimeout(function(){ addMsg(reply, 'carol'); logQA(q, reply, !found); speak(reply); }, 450);
+    setTimeout(function(){ addMsg(reply, 'carol'); logQA(q, reply, !found); }, 450);
   }
   document.getElementById('chatForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -582,26 +587,13 @@
     btn.addEventListener('click', function(){ answer(btn.textContent); });
   });
 
-  /* ---------- Voice: talk to Carol, she talks back ---------- */
+  /* ---------- Voice input: talk to Carol, she answers in text ---------- */
   var voiceBtn = document.getElementById('voiceBtn');
   var voiceLabel = document.getElementById('voiceLabel');
   var voiceNote = document.getElementById('voiceNote');
   function showVoiceNote(msg){
     if (msg){ voiceNote.textContent = msg; voiceNote.hidden = false; }
     else { voiceNote.hidden = true; voiceNote.textContent = ''; }
-  }
-  function speak(text){
-    if (!('speechSynthesis' in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = 1.02;
-      var voices = window.speechSynthesis.getVoices();
-      for (var i = 0; i < voices.length; i++){
-        if (/^en[-_]/i.test(voices[i].lang)){ u.voice = voices[i]; break; }
-      }
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* voice is a bonus — the text answer is already on screen */ }
   }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recog = null, listening = false;
@@ -620,7 +612,6 @@
       return;
     }
     if (listening){ if (recog) recog.stop(); return; }
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     recog = new SR();
     recog.lang = 'en-US';
     recog.interimResults = false;
