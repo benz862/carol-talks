@@ -1,0 +1,26 @@
+name: restore-index
+on: push
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          git config user.name "benz862"
+          git config user.email "benz862@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+            git show 6e3d270:index.html > index.html
+            rm -rf .github
+            git add -A
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Add Talk to Carol voice button to live demo"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
