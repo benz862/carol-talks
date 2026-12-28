@@ -537,13 +537,13 @@
         <a class="btn btn-coral" href="https://buy.stripe.com/14A28r3hB1U6ctA7Cy3oA1M" target="_blank" rel="noopener" style="margin-top:16px">Start Carol for Managers — $14.95 / home / mo</a>
       </div>
       <div class="price-card">
-        <h3>2 · PropertyPilot tours</h3>
+        <h3>2 · Home Tours by PropertyPilot</h3>
         <p class="sub">The listing walkthrough guests watch before they book.</p>
-        <div class="big-price">$195 <span>one-time, per home — the tour build</span></div>
+        <div class="big-price">$195 <span>home tour build, per home (one-time)</span></div>
         <p style="color:var(--muted);font-size:.95rem">Covers the video walkthrough of the home, the written property description, and Carol's voice Q&amp;A trained on that home's facts.</p>
-        <a class="btn btn-teal" href="https://buy.stripe.com/3cIaEX05pgP05180a63oA1N" target="_blank" rel="noopener" style="margin-top:4px">Buy a tour build — $195 / home</a>
+        <a class="btn btn-teal" href="https://buy.stripe.com/3cIaEX05pgP05180a63oA1N" target="_blank" rel="noopener" style="margin-top:4px">Buy a home tour build — $195 / home</a>
         <table>
-          <tr><th>Tour service (per home / month)</th><th class="num">Homes</th><th></th></tr>
+          <tr><th>Home tour service (per home / month)</th><th class="num">Homes</th><th></th></tr>
           <tr><td>$24.95</td><td class="num">10 – 24 homes</td><td class="num"><a href="https://buy.stripe.com/8x214n19tcyKalsaOK3oA1O" target="_blank" rel="noopener">Start</a></td></tr>
           <tr class="hl"><td>$19.95</td><td class="num">25 – 99 homes</td><td class="num"><a href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener">Start</a></td></tr>
           <tr><td>$14.95</td><td class="num">100+ homes</td><td class="num"><a href="https://buy.stripe.com/eVqaEXdWfcyK8dk3mi3oA1Q" target="_blank" rel="noopener">Start</a></td></tr>
@@ -555,22 +555,22 @@
 
     <div class="calc">
       <h3>What does your portfolio look like?</h3>
-      <p>Slide to your number of homes. Tour pricing follows the tiers above; Carol is $14.95 wholesale at every size.</p>
+      <p>Slide to your number of homes. Home Tours by PropertyPilot pricing follows the tiers above; Carol is $14.95 wholesale at every size.</p>
       <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
         <span class="homes-big" id="calcHomes">50 homes</span>
-        <span id="calcTier" style="color:#cdeeea">Tour service tier: $19.95 / home / mo</span>
+        <span id="calcTier" style="color:#cdeeea">Home Tours by PropertyPilot tier: $19.95 / home / mo</span>
       </div>
       <input type="range" id="calcRange" min="10" max="150" step="5" value="50" aria-label="Number of homes" />
       <div class="calc-out">
-        <div class="pay"><b id="calcOnce">$9,750</b><span>You pay — one-time tour builds</span></div>
-        <div class="pay"><b id="calcMonthly">$1,745.00</b><span>You pay — monthly cost (tours + Carol)</span></div>
+        <div class="pay"><b id="calcOnce">$9,750</b><span>You pay — one-time home tour builds</span></div>
+        <div class="pay"><b id="calcMonthly">$1,745.00</b><span>You pay — monthly cost (home tours + Carol)</span></div>
         <div class="calc-in">
           <p class="calc-in-head">Your profit — what goes in your wallet</p>
           <div class="cell"><b id="calcCollect">$1,747.50</b><span><span class="owners-label">Owners pay you</span> — collected on Carol alone at $34.95/owner</span></div>
-          <div class="cell profit"><b id="calcSpread">+$1,000.00</b><span>Your Carol profit per month, before tours pay for themselves in bookings</span></div>
+          <div class="cell profit"><b id="calcSpread">+$1,000.00</b><span>Your Carol profit per month, before the home tours pay for themselves in bookings</span></div>
         </div>
       </div>
-      <a class="btn btn-coral" id="calcBuy" href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener" style="margin-top:22px">Start tour service — $19.95 / home / mo</a>
+      <a class="btn btn-coral" id="calcBuy" href="https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P" target="_blank" rel="noopener" style="margin-top:22px">Start home tour service — $19.95 / home / mo</a>
       <p class="calc-note">The tours are PropertyPilot tours — built and run by PropertyPilot, presented by Carol. Carol the guest host is Carol Talks.</p>
     </div>
 
@@ -879,14 +879,14 @@
     var collect = homes * 34.95;
     var spread = homes * (34.95 - 14.95);
     document.getElementById('calcHomes').textContent = homes + ' homes';
-    document.getElementById('calcTier').textContent = 'Tour service tier: ' + money(tier, 2) + ' / home / mo';
+    document.getElementById('calcTier').textContent = 'Home Tours by PropertyPilot tier: ' + money(tier, 2) + ' / home / mo';
     document.getElementById('calcOnce').textContent = money(once);
     document.getElementById('calcMonthly').textContent = money(monthly, 2);
     document.getElementById('calcCollect').textContent = money(collect, 2);
     document.getElementById('calcSpread').textContent = '+' + money(spread, 2);
     var buy = document.getElementById('calcBuy');
     buy.href = homes >= 100 ? 'https://buy.stripe.com/eVqaEXdWfcyK8dk3mi3oA1Q' : (homes >= 25 ? 'https://buy.stripe.com/9B64gz05pbuGgJQe0W3oA1P' : 'https://buy.stripe.com/8x214n19tcyKalsaOK3oA1O');
-    buy.textContent = 'Start tour service — ' + money(tier, 2) + ' / home / mo';
+    buy.textContent = 'Start home tour service — ' + money(tier, 2) + ' / home / mo';
   }
   range.addEventListener('input', calc);
   calc();
