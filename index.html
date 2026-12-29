@@ -114,8 +114,8 @@
   .btn-vol-up{left:-5px;top:168px;height:58px}
   .btn-vol-down{left:-5px;top:234px;height:58px}
   .btn-power{right:-5px;top:184px;height:88px}
-  .phone-screen{background:#F4FAF8;color:#1B2A4A;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;height:848px;position:relative}
-  @media (max-width:480px){ .phone-screen{height:808px} }
+  .phone-screen{background:#F4FAF8;color:#1B2A4A;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;height:888px;position:relative}
+  @media (max-width:480px){ .phone-screen{height:848px} }
   .status-bar{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;padding:10px 24px 0 30px;background:#F4FAF8;position:relative}
   .status-time{font-family:"Nunito";font-weight:800;font-size:.93rem;line-height:1;color:#111;min-width:52px;letter-spacing:.01em}
   .dynamic-island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:112px;height:29px;background:#000;border-radius:999px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px}
@@ -135,7 +135,7 @@
   .phone-head img{width:44px;height:44px;border-radius:12px}
   .phone-head .nm{font-family:"Nunito";font-weight:900;font-size:1.18rem;line-height:1.15;color:#1B2A4A}
   .phone-head .st{font-size:.92rem;color:#0F766E;font-weight:600}
-  .chat{flex:1;min-height:120px;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;background:#F4FAF8;position:relative;z-index:0}
+  .chat{flex:1 1 auto;min-height:0;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:12px;background:#F4FAF8}
   .chat>*{flex-shrink:0}
   .phone-screen .chips,.phone-screen .chat-form,.phone-screen .voice-note,.phone-screen .mic-zone,.phone-screen .call-line,.phone-screen .report-bar,.phone-screen .report-form{flex:none}
   .msg{max-width:84%;padding:12px 15px;border-radius:18px;font-size:.97rem;line-height:1.45}
@@ -156,7 +156,7 @@
   .speaking .bars i:nth-child(4){height:12px;animation-delay:.45s}
   @keyframes snd{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
   @media (prefers-reduced-motion: reduce){ .speaking .bars i{animation:none} }
-  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 2px;background:#F4FAF8;position:relative;z-index:2}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 2px;background:#F4FAF8}
   .chips button{background:#fff;border:1.5px solid #0F766E;color:#0F766E;border-radius:999px;padding:8px 18px;font-family:"Nunito";font-weight:700;font-size:.92rem;cursor:pointer}
   .chips button:hover{background:#e6f4f1}
   .chat-form{display:flex;gap:8px;padding:12px 14px;align-items:center;background:#F4FAF8}
@@ -698,6 +698,22 @@
       });
     }
   }
+  /* Scroll to the newest answer, then pull back up if the guest bubble's
+     top has scrolled out of the chat region, so the whole question-and-answer
+     pair stays fully visible inside the chat. */
+  function scrollPairIntoView(guestEl){
+    function settle(){
+      chat.scrollTop = chat.scrollHeight;
+      if (guestEl){
+        var hidden = (chat.getBoundingClientRect().top + 16) - guestEl.getBoundingClientRect().top;
+        if (hidden > 0) chat.scrollTop = Math.max(0, chat.scrollTop - hidden);
+      }
+    }
+    settle();
+    if (window.requestAnimationFrame){
+      window.requestAnimationFrame(function(){ settle(); window.requestAnimationFrame(settle); });
+    }
+  }
   function addMsg(text, who, imgSrc){
     var d = document.createElement('div');
     d.className = 'msg ' + who;
@@ -730,7 +746,7 @@
   }
   function answer(question){
     var q = question.trim(); if (!q) return;
-    addMsg(q, 'guest');
+    var guestEl = addMsg(q, 'guest');
     var lower = q.toLowerCase(), found = null;
     for (var i = 0; i < KB.length; i++){
       for (var j = 0; j < KB[i].keys.length; j++){
@@ -739,7 +755,7 @@
       if (found) break;
     }
     var reply = found ? found.a : FALLBACK;
-    setTimeout(function(){ addMsg(reply, 'carol'); logQA(q, reply, !found); }, 450);
+    setTimeout(function(){ addMsg(reply, 'carol'); scrollPairIntoView(guestEl); logQA(q, reply, !found); }, 450);
   }
   document.getElementById('chatForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -894,9 +910,10 @@
     var text = document.getElementById('reportText').value.trim() || 'Guest reported a problem on arrival.';
     var file = document.getElementById('reportPhoto').files[0];
     function finish(imgSrc){
-      addMsg('Problem report sent: ' + text, 'guest', imgSrc);
+      var guestEl = addMsg('Problem report sent: ' + text, 'guest', imgSrc);
       setTimeout(function(){
         addMsg('Got it \u2014 thank you. Your report is on file with the time on it (' + now() + '), and the manager has it now. That record protects you if there\u2019s ever a question later.', 'carol');
+        scrollPairIntoView(guestEl);
       }, 450);
       if (reportEmpty){ reportEmpty.remove(); reportEmpty = null; }
       var d = document.createElement('div');
