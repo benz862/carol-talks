@@ -661,7 +661,7 @@
   </div>
 </footer>
 
-<script src="https://unpkg.com/@elevenlabs/client@0.9.0/dist/lib.umd.js"></script>
+<script src="https://unpkg.com/@elevenlabs/client@1.45.0/dist/lib.iife.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1065,7 +1065,7 @@
       }
     };
     if (ownHome){
-      sessionOpts.conversationConfigOverride = {
+      sessionOpts.overrides = {
         agent: {
           prompt: { prompt: ownVoicePrompt() },
           firstMessage: 'Hi, this is Carol, the AI host at ' + ownHome.name + '. Ask me anything about the home.'
